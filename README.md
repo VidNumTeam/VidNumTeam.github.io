@@ -13,6 +13,8 @@ The finalized benchmark contains **1,167 questions from 947 source videos**, org
 
 `static/data/results.json` contains all nine task/evidence cells, aggregate scores, parse failure rates, and denominators. See `static/data/PROVENANCE.md` for the independent validation against the per-item release. English and Chinese finalized annotations are in `static/downloads/`.
 
+The homepage puts the full leaderboard first. Readers can switch NoCoT / CoT, compare both prompts, sort by overall or task accuracy and parse failure, filter by model family/access, and expand the nine task/evidence cells. Task aggregates are micro-averaged; filtering preserves ranks across all 25 checkpoints, and ties share a rank. The static HTML also contains all 25 CoT results for readers without JavaScript.
+
 ## Local preview and editing
 
 ```sh
@@ -20,13 +22,13 @@ python3 scripts/build_site.py
 python3 -m http.server 8778 --bind 127.0.0.1
 ```
 
-Open http://127.0.0.1:8778/. The generator uses only Python's standard library. It generates all three pages and the legacy-route redirects. Edit content in `scripts/build_site.py`, styles in `static/css/site.css`, and interactions in `static/js/site.js`. Rerun the generator after content changes. No build step is required for GitHub Pages after the generated HTML is committed.
+Open http://127.0.0.1:8778/. The generator uses only Python's standard library. It generates all three pages and the legacy-route redirects. Edit page content in `scripts/build_site.py`, the shared leaderboard in `scripts/leaderboard.py`, styles in `static/css/site.css`, and interactions in `static/js/site.js` and `static/js/leaderboard.js`. Rerun the generator after content changes. No build step is required for GitHub Pages after the generated HTML is committed.
 
 `main.html` and the three previous discussion URLs redirect to their current sections. The old 1,379-item download, old manuscript, and superseded figures are not part of the current public assets. A hash-verified pre-refresh backup is retained outside the website repository.
 
 ## Design and assets
 
-The visual system follows Shaoyang Cui's personal homepage: black/amber palette, Newsreader headings, Inter body text, thin borders, and spacious layouts. Fonts are self-hosted with their OFL licenses in `static/fonts/`. The hero SVG is a conceptual illustration, not experimental data. Two existing demo clips illustrate released QIDs 1306 and 505. The CSE example links to its source instead of relabelling the old dog-counting example.
+The visual system follows Shaoyang Cui's personal homepage: black/amber palette, Newsreader headings, Inter body text, thin borders, and spacious layouts. Fonts are self-hosted with their OFL licenses in `static/fonts/`. Two existing demo clips illustrate released QIDs 1306 and 505. The CSE example links to its source instead of relabelling the old dog-counting example.
 
 ## Reproduction scope
 
