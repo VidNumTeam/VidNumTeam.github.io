@@ -1,0 +1,34 @@
+{
+  "source_files": [
+    "data/vidnum_en.jsonl",
+    "data/vidnum_zh.jsonl"
+  ],
+  "english": {
+    "num_questions": 1167,
+    "num_source_videos": 947,
+    "task_group_counts": {
+      "Direct and Distinct Enumeration": 458,
+      "Conditioned and Structured Enumeration": 407,
+      "Compositional Quantitative Reasoning": 302
+    },
+    "evidence_target_counts": {
+      "object": 543,
+      "event": 292,
+      "action": 332
+    }
+  },
+  "chinese": {
+    "num_questions": 1167,
+    "num_source_videos": 947,
+    "task_group_counts": {
+      "直接与去重枚举": 458,
+      "条件与结构化枚举": 407,
+      "组合式定量推理": 302
+    },
+    "evidence_target_counts": {
+      "对象": 543,
+      "事件": 292,
+      "动作": 332
+    }
+  }
+}

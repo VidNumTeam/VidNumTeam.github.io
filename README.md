@@ -1,81 +1,37 @@
-# Academic Project Page Template
+# VidNum project website
 
-> **Update (September 2025)**: This template has been modernized with better design, SEO, and mobile support. For the original version, see the [original-version branch](https://github.com/eliahuhorwitz/Academic-project-page-template/tree/original-version).
+Static website for **VidNum: Diagnosing VLM Failure Modes in Video-Grounded Numerical Reasoning**, accepted to the **AAAI 2027 Main Track**.
 
-A clean, responsive template for academic project pages.
+- Project: https://vidnumteam.github.io/
+- Dataset: https://huggingface.co/datasets/JoeyCCC/VidNum
+- Research repository: https://github.com/VidNumTeam/VidNum
+- Canonical site entry: `index.html`
 
+## Current version
 
-Example project pages built using this template are:
-- https://horwitz.ai/probex
-- https://vision.huji.ac.il/probegen
-- https://horwitz.ai/mother
-- https://horwitz.ai/spectral_detuning
-- https://vision.huji.ac.il/ladeda
-- https://vision.huji.ac.il/dsire
-- https://horwitz.ai/podd
-- https://dreamix-video-editing.github.io
-- https://horwitz.ai/conffusion
-- https://horwitz.ai/3d_ads/
-- https://vision.huji.ac.il/ssrl_ad
-- https://vision.huji.ac.il/deepsim
+The finalized benchmark contains **1,167 questions from 947 source videos**, organized by DDE / CSE / CQR and object / action / event evidence. The website reproduces the current paper's **25-model, Chinese, 48-frame** main results. Human results are shown separately because raters viewed replayable full clips.
 
+`static/data/results.json` contains all nine task/evidence cells, aggregate scores, parse failure rates, and denominators. See `static/data/PROVENANCE.md` for the independent validation against the per-item release. English and Chinese finalized annotations are in `static/downloads/`.
 
+## Local preview and editing
 
-## Start using the template
-To start using the template click on `Use this Template`.
+```sh
+python3 scripts/build_site.py
+python3 -m http.server 8778 --bind 127.0.0.1
+```
 
-The template uses html for controlling the content and css for controlling the style. 
-To edit the websites contents edit the `index.html` file. It contains different HTML "building blocks", use whichever ones you need and comment out the rest.  
+Open http://127.0.0.1:8778/. The generator uses only Python's standard library. It generates all three pages and the legacy-route redirects. Edit content in `scripts/build_site.py`, styles in `static/css/site.css`, and interactions in `static/js/site.js`. Rerun the generator after content changes. No build step is required for GitHub Pages after the generated HTML is committed.
 
-**IMPORTANT!** Make sure to replace the `favicon.ico` under `static/images/` with one of your own, otherwise your favicon is going to be a dreambooth image of me.
+`main.html` and the three previous discussion URLs redirect to their current sections. The old 1,379-item download, old manuscript, and superseded figures are not part of the current public assets. A hash-verified pre-refresh backup is retained outside the website repository.
 
-## What's New
+## Design and assets
 
-- Modern, clean design with better mobile support
-- Improved SEO with proper meta tags and structured data
-- Performance improvements (lazy loading, optimized assets)
-- More Works dropdown
-- Copy button for BibTeX citations
-- Better accessibility
+The visual system follows Shaoyang Cui's personal homepage: black/amber palette, Newsreader headings, Inter body text, thin borders, and spacious layouts. Fonts are self-hosted with their OFL licenses in `static/fonts/`. The hero SVG is a conceptual illustration, not experimental data. Two existing demo clips illustrate released QIDs 1306 and 505. The CSE example links to its source instead of relabelling the old dog-counting example.
 
-## Components
+## Reproduction scope
 
-- Teaser video
-- Image carousel
-- YouTube video embedding
-- Video carousel
-- PDF poster viewer
-- BibTeX citation
+Main-table accuracy is all-item accuracy; unparsable model outputs are scored incorrect and missing runs are excluded. `NoCoT` and `CoT` are prompting conditions, not declarations of native-thinking settings. Frame-budget and adjusted analyses have their own documented populations. Dataset links and timestamps do not themselves embed or re-license source videos.
 
-## Customization
+## Attribution
 
-The HTML file has TODO comments showing what to replace:
-
-- Paper title, authors, institution, conference
-- Links (arXiv, GitHub, etc.)
-- Abstract and descriptions  
-- Videos, images, and PDFs
-- Related works in the dropdown
-- Meta tags for SEO and social sharing
-
-### Meta Tags
-The template includes meta tags for better search engine visibility and social media sharing. These appear in the `<head>` section and help with:
-- Google Scholar indexing
-- Social media previews (Twitter, Facebook, LinkedIn)
-- Search engine optimization
-
-Create a 1200x630px social preview image at `static/images/social_preview.png`.
-
-## Tips
-
-- Compress images with [TinyPNG](https://tinypng.com)
-- Use YouTube for large videos (>10MB)  
-- Replace the favicon in `static/images/`
-- Works with GitHub Pages
-
-## Acknowledgments
-Parts of this project page were adopted from the [Nerfies](https://nerfies.github.io/) page.
-
-## Website License
-<a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
-"# VidNumTeam.github.io" 
+This repository originally used the Academic Project Page Template by Eliahu Horwitz, with elements adopted from Nerfies. The previous template was distributed under CC BY-SA 4.0. The updated website retains this attribution and is offered under CC BY-SA 4.0; third-party fonts and videos retain their own licenses and rights. Dataset and research-code licenses are documented separately by their respective releases.
