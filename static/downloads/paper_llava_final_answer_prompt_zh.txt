@@ -1,0 +1,15 @@
+**问题：** {{ Question }}
+**选项：**
+A. {{ Choices[0] }}
+B. {{ Choices[1] }}
+C. {{ Choices[2] }}
+D. {{ Choices[3] }}
+
+请严格按以下要求输出：
+1. 直接给出最终选择。
+2. 不要输出推理过程或其他额外文字。
+
+### Answer:
+[只输出 A、B、C、D 中的一个字母]
+
+ASSISTANT: ### Answer:

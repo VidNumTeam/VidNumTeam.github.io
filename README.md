@@ -13,7 +13,7 @@ The finalized benchmark contains **1,167 questions from 947 source videos**, org
 
 `static/data/results.json` contains all nine task/evidence cells, aggregate scores, parse failure rates, and denominators. See `static/data/PROVENANCE.md` for the independent validation against the per-item release. English and Chinese finalized annotations are in `static/downloads/`.
 
-The homepage puts the full leaderboard first. Readers can switch NoCoT / CoT, compare both prompts, sort by overall or task accuracy and parse failure, filter by model family/access, and expand the nine task/evidence cells. Task aggregates are micro-averaged; filtering preserves ranks across all 25 checkpoints, and ties share a rank. The static HTML also contains all 25 CoT results for readers without JavaScript.
+The homepage puts the full leaderboard first. The primary ranking uses the shared final-answer prompt (called NoCoT in the paper) and displays Accuracy (%). The paper’s explicit-CoT results and paired display remain available under “Paper prompt ablation.” Readers can sort by overall or task accuracy and parse failure, filter by model family/access, and expand the nine task/evidence cells. Task aggregates are micro-averaged; filtering preserves ranks across all 25 checkpoints, and ties share a rank. The static HTML also contains all 25 final-answer results for readers without JavaScript.
 
 ## Local preview and editing
 
@@ -37,3 +37,5 @@ Main-table accuracy is all-item accuracy; unparsable model outputs are scored in
 ## Attribution
 
 This repository originally used the Academic Project Page Template by Eliahu Horwitz, with elements adopted from Nerfies. The previous template was distributed under CC BY-SA 4.0. The updated website retains this attribution and is offered under CC BY-SA 4.0; third-party fonts and videos retain their own licenses and rights. Dataset and research-code licenses are documented separately by their respective releases.
+
+The fixed Chinese final-answer template is downloadable as `static/downloads/final_answer_prompt_zh.txt`. Historical settings and output-format adapters remain part of the paper result provenance; LLaVA’s answer-letter wrapper is separately retained. Future native reasoning settings must be recorded separately from the task prompt.
