@@ -22,7 +22,7 @@ home=compact_hero()+board(models)+f'''<section class="section wrap" id="benchmar
 <section class="section wrap" id="resources"><p class="eyebrow">Open resources</p><h2 style="margin-top:15px">Work with VidNum.</h2><div class="resource-grid"><article class="resource"><h3>Read</h3><p>The current paper, including the technical appendix and robustness analyses.</p><a class="text-link" href="{PDF}">Paper + appendix ↗</a></article><article class="resource"><h3>Explore</h3><p>Finalized English and Chinese annotations, task labels, and video source information.</p><a class="text-link" href="{HF}">Hugging Face dataset ↗</a></article><article class="resource"><h3>Reproduce</h3><p>Start with the project repository and our guide to inputs, scoring, and result populations.</p><a class="text-link" href="{CODE}">Repository ↗</a> &nbsp; <a class="text-link" href="use-dataset.html#protocol">Protocol ↗</a></article></div><div class="citation"><div class="citation-head"><span class="eyebrow">Cite VidNum</span><button class="button" id="copy-citation" type="button">Copy BibTeX</button></div><pre id="citation-text">@inproceedings{{cui2027vidnum,
   title = {{{{VidNum}}: Diagnosing VLM Failure Modes in
            Video-Grounded Numerical Reasoning}},
-  author = {{Cui, Shaoyang and Meng, Lingbei and Luo, Yaodi and He, Peize}},
+  author = {{Cui, Shaoyang and Luo, Yaodi and He, Peize and Meng, Lingbei}},
   booktitle = {{Proceedings of the AAAI Conference on Artificial Intelligence}},
   year = {{2027}}
 }}</pre><span class="copy-status" role="status" id="copy-status"></span></div></section>'''
